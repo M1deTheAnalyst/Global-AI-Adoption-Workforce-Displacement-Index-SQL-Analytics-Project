@@ -1,0 +1,78 @@
+dim_country: country_id, country_code, country_name, region, development_tier, gdp_per_capita_usd, digital_infrastructure_score, ai_policy_maturity, internet_penetration_pct, stem_graduates_per_100k
+
+dim_date: date_id, year, quarter, year_quarter_label, period_start_date, is_pandemic_period, generative_ai_era
+
+dim_industry: industry_id, industry_name, industry_sector, automation_susceptibility, avg_ai_investment_pct_revenue, ai_adoption_stage, global_workforce_millions, primary_ai_use_case
+
+dim_skill_category: skill_category_id, skill_category_name, skill_category_code, ai_replaceability_score, ai_augmentation_potential, median_reskilling_duration_months, typical_education_level, global_worker_share_pct
+
+fact_workforce_ai_index: index_id, country_id, industry_id, skill_category_id, date_id, ai_adoption_rate, productivity_impact_score, displacement_risk_index, jobs_displaced_count, jobs_created_count, reskilling_investment_usd, avg_wage_change_pct, ai_tool_usage_hours_per_week, workforce_size, data_confidence_score
+
+| Column                       | Data Type (Suggested) | Description                                                                            |
+| ---------------------------- | --------------------- | -------------------------------------------------------------------------------------- |
+| **Table Description**        | -                     | Stores country-level economic, digital, and AI readiness attributes used for analysis. |
+| country_id                   | Integer               | Unique identifier assigned to each country record in the country dimension table.      |
+| country_code                 | VARCHAR(3)            | Standard ISO country code used to uniquely identify each nation globally.              |
+| country_name                 | VARCHAR(100)          | Official name of the country represented in workforce AI analysis records.             |
+| region                       | VARCHAR(50)           | Geographic region grouping such as Africa, Europe, Asia, or Americas.                  |
+| development_tier             | VARCHAR(30)           | Economic development classification such as Developed, Emerging, or Developing.        |
+| gdp_per_capita_usd           | DECIMAL               | Gross domestic product per person measured in United States dollars annually.          |
+| digital_infrastructure_score | DECIMAL               | Composite score measuring national digital connectivity and infrastructure readiness.  |
+| ai_policy_maturity           | VARCHAR(30)           | Indicates the maturity level of government AI policies and regulatory frameworks.      |
+| internet_penetration_pct     | DECIMAL               | Percentage of the country's population with reliable internet access available.        |
+| stem_graduates_per_100k      | Integer               | Number of STEM graduates produced annually per 100,000 people in the population.       |
+
+| Column                | Data Type (Suggested) | Description                                                                            |
+| --------------------- | --------------------- | -------------------------------------------------------------------------------------- |
+| **Table Description** | -                     | Stores time-related dimensions for trend analysis across AI adoption periods globally. |
+| date_id               | Integer               | Unique identifier representing a reporting date or time period in the dataset.         |
+| year                  | Integer               | Calendar year corresponding to the workforce AI measurement period recorded.           |
+| quarter               | Integer               | Calendar quarter ranging from Q1 through Q4 for periodic reporting purposes.           |
+| year_quarter_label    | VARCHAR(10)           | Human-readable label combining year and quarter such as 2025-Q2 format.                |
+| period_start_date     | DATE                  | Starting date representing the beginning of the reporting period captured.             |
+| is_pandemic_period    | Boolean               | Indicates whether the reporting period occurred during the COVID-19 pandemic era.      |
+| generative_ai_era     | Boolean               | Identifies whether the period falls within widespread Generative AI adoption years.    |
+
+| Column                        | Data Type (Suggested) | Description                                                                                 |
+| ----------------------------- | --------------------- | ------------------------------------------------------------------------------------------- |
+| **Table Description**         | -                     | Contains industry classifications and AI adoption characteristics across sectors worldwide. |
+| industry_id                   | Integer               | Unique identifier assigned to each industry represented in the dataset.                     |
+| industry_name                 | VARCHAR(100)          | Official name of the industry such as Healthcare, Finance, or Manufacturing.                |
+| industry_sector               | VARCHAR(50)           | Higher-level sector grouping used to categorize similar industries together.                |
+| automation_susceptibility     | DECIMAL               | Score indicating how vulnerable industry tasks are to AI-driven automation.                 |
+| avg_ai_investment_pct_revenue | DECIMAL               | Average percentage of annual revenue invested in AI technologies by industry.               |
+| ai_adoption_stage             | VARCHAR(30)           | Current AI adoption maturity stage such as Early, Growth, or Advanced deployment.           |
+| global_workforce_millions     | DECIMAL               | Estimated global workforce employed in the industry measured in millions.                   |
+| primary_ai_use_case           | VARCHAR(100)          | Most common business application of AI technologies within the industry sector.             |
+
+| Column                            | Data Type (Suggested) | Description                                                                          |
+| --------------------------------- | --------------------- | ------------------------------------------------------------------------------------ |
+| **Table Description**             | -                     | Defines workforce skill groups and their exposure to AI automation and augmentation. |
+| skill_category_id                 | Integer               | Unique identifier assigned to each workforce skill category in the dimension.        |
+| skill_category_name               | VARCHAR(100)          | Descriptive name of the workforce skill category represented in the dataset.         |
+| skill_category_code               | VARCHAR(20)           | Short standardized code uniquely identifying each workforce skill category.          |
+| ai_replaceability_score           | DECIMAL               | Score estimating the likelihood that AI can replace tasks within this skill group.   |
+| ai_augmentation_potential         | DECIMAL               | Score indicating how effectively AI enhances worker productivity in this skill area. |
+| median_reskilling_duration_months | Integer               | Median number of months required to reskill workers in this skill category.          |
+| typical_education_level           | VARCHAR(50)           | Most common educational qualification associated with workers in the skill group.    |
+| global_worker_share_pct           | DECIMAL               | Estimated percentage of the global workforce belonging to this skill category.       |
+
+| Column                       | Data Type (Suggested) | Description                                                                                |
+| ---------------------------- | --------------------- | ------------------------------------------------------------------------------------------ |
+| **Table Description**        | -                     | Stores measurable workforce AI adoption, productivity, employment, and investment metrics. |
+| index_id                     | Integer               | Unique identifier assigned to each workforce AI index fact record.                         |
+| country_id                   | Integer (FK)          | References the country where workforce AI metrics were measured and analyzed.              |
+| industry_id                  | Integer (FK)          | References the industry associated with the workforce AI performance metrics.              |
+| skill_category_id            | Integer (FK)          | References the workforce skill category evaluated in the AI impact assessment.             |
+| date_id                      | Integer (FK)          | References the reporting period associated with the workforce AI measurement.              |
+| ai_adoption_rate             | DECIMAL               | Percentage of organizations or workers actively using AI technologies in operations.       |
+| productivity_impact_score    | DECIMAL               | Composite score measuring AI's effect on workforce productivity and efficiency gains.      |
+| displacement_risk_index      | DECIMAL               | Index estimating the probability of job displacement due to AI automation adoption.        |
+| jobs_displaced_count         | Integer               | Estimated number of jobs displaced because of AI implementation during the period.         |
+| jobs_created_count           | Integer               | Estimated number of new jobs generated through AI adoption and innovation efforts.         |
+| reskilling_investment_usd    | DECIMAL               | Total investment in workforce reskilling initiatives measured in US dollars.               |
+| avg_wage_change_pct          | DECIMAL               | Average percentage change in employee wages associated with AI adoption impacts.           |
+| ai_tool_usage_hours_per_week | DECIMAL               | Average weekly hours employees spend using AI-powered tools in their work.                 |
+| workforce_size               | Integer               | Total number of workers represented by the corresponding fact table record.                |
+| data_confidence_score        | DECIMAL               | Confidence score reflecting the reliability and completeness of collected data values.     |
+
