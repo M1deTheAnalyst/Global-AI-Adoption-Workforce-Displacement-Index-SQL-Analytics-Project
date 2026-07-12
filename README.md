@@ -425,7 +425,7 @@ A SQL database compatible with standard SQL syntax (PostgreSQL recommended, as t
 
 1. **Clone the repository**
 ```bash
-git clone https://github.com/your-username/global-ai-adoption-workforce-displacement-index.git
+git clone https://github.com/M1deTheAnalyst/Global-AI-Adoption-Workforce-Displacement-Index-SQL-Analytics-Project.git
 ```
 
 2. **Create a new database**
